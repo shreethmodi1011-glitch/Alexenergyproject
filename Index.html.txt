@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Grid Vision 2030 | Multi-Criteria Energy Analysis</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6fafd;
+      color: #1a2c3e;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    /* header styles */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #1e4b6e;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1F5E3A, #2C7A4D, #1661a3);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      color: #2c4b66;
+      max-width: 720px;
+      margin: 0 auto;
+      font-weight: 400;
+      border-bottom: 1px solid #dce7ef;
+      padding-bottom: 1rem;
+    }
+
+    /* card grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 3rem;
+    }
+
+    .energy-card {
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(0px);
+      border: 1px solid #eaf0f5;
+    }
+
+    .energy-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 40px -16px rgba(0, 20, 30, 0.2);
+      border-color: #cbdde9;
+    }
+
+    .card-header {
+      padding: 1.8rem 1.8rem 1rem;
+      border-bottom: 2px solid #eff4f9;
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-sub {
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #5882a2;
+    }
+
+    .medal {
+      display: inline-block;
+      background: #f0f4f8;
+      border-radius: 30px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .card-content {
+      padding: 1.5rem 1.8rem;
+      flex: 1;
+    }
+
+    .metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      border-left: 3px solid;
+      padding-left: 0.8rem;
+    }
+
+    .metric-label {
+      font-weight: 600;
+      min-width: 100px;
+      color: #2b4f6c;
+    }
+
+    .metric-value {
+      font-weight: 500;
+      color: #0f2c3f;
+    }
+
+    .badge-highlight {
+      background: #eef2fa;
+      border-radius: 20px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin: 0.2rem 0;
+    }
+
+    .divider-light {
+      height: 1px;
+      background: #e2edf5;
+      margin: 1.2rem 0;
+    }
+
+    .consider-box {
+      background: #f8fafc;
+      border-radius: 1.2rem;
+      padding: 1rem 1.2rem;
+      margin-top: 1.2rem;
+      font-size: 0.85rem;
+      border-left: 4px solid;
+    }
+
+    .footnote-icon {
+      font-size: 0.75rem;
+      color: #5a7f9c;
+    }
+
+    /* hybrid section */
+    .hybrid-section {
+      background: linear-gradient(120deg, #eef3fa 0%, #ffffff 100%);
+      border-radius: 2rem;
+      padding: 2rem 2rem;
+      margin: 2rem 0 2rem;
+      border: 1px solid #dce9f2;
+      box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.05);
+    }
+
+    .hybrid-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #236844, #1f6390);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .whatif-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .whatif-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1rem 1.2rem;
+      flex: 1 1 180px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+      border: 1px solid #dde6ef;
+      transition: all 0.2s;
+    }
+
+    .whatif-card i {
+      color: #2e7d64;
+      margin-right: 0.5rem;
+    }
+
+    .accent-text {
+      font-weight: 600;
+      color: #005a3c;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1rem 0;
+    }
+
+    .pill {
+      background: #e9f0f5;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .land-bar-compare {
+      background: #eef2f7;
+      border-radius: 30px;
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+    }
+
+    .bar-group {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.8rem 0;
+      flex-wrap: wrap;
+    }
+
+    .bar-label {
+      width: 70px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .bar-bg {
+      flex: 1;
+      height: 10px;
+      background: #d4e0e9;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      width: 0%;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #5d7f97;
+      border-top: 1px solid #dee9f0;
+      padding-top: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 1rem 1rem 2rem;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+      .card-title {
+        font-size: 1.6rem;
+      }
+      .metric-label {
+        min-width: 85px;
+      }
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #cbdde6;
+      margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="hero-badge"><i class="fas fa-chart-line" style="margin-right: 6px;"></i> Multi‑criteria analysis · 2025 outlook</div>
+    <h1>Nuclear · Solar · Wind<br>the hybrid blueprint</h1>
+    <div class="subhead">Unmatched reliability, lowest cost renewables, and a resilient grid vision — where each technology plays an essential role.</div>
+  </div>
+
+  <!-- THREE CORE CARDS -->
+  <div class="cards-grid">
+    
+    <!-- NUCLEAR CARD (top baseload) -->
+    <div class="energy-card">
+      <div class="card-header">
+        <div class="card-icon"><i class="fas fa-atom" style="color: #2c6e9e;"></i></div>
+        <div class="card-title">Nuclear ⚛️</div>
+        <div class="card-sub">Stable core baseload · #1 for reliability</div>
+        <div class="medal"><i class="fas fa-trophy"></i> Top choice — grid backbone</div>
+      </div>
+      <div class="card-content">
+        <div class="metric-list">
+          <div class="metric-item" style="border-left-color: #2c7da0;">
+            <span class="metric-label">⚡ Capacity factor</span>
+            <span class="metric-value"><strong>93%</strong> (highest, weather-independent)</span>
+          </div>
+          <div class="metric-item" style="border-left-color: #2c7da0;">
+            <span class="metric-label">🛡️ Safety record</span>
+            <span class="metric-value"><strong>0.03 deaths/TWh</strong> — among safest, similar to wind</span>
+          </div>
+          <div class="metric-item" style="border-left-color: #2c7da0;">
+            <span class="metric-label">🌱 Land footprint</span>
+            <span class="metric-value"><strong>12.5 acres/MW</strong> (compact, comparable to gas)</span>
+          </div>
+          <div class="metric-item" style="border-left-color: #2c7da0;">
+            <span class="metric-label">💰 Upfront capital</span>
+            <span class="metric-value"><strong>$7.86B / GW</strong> — major national investment</span>
+          </div>
+        </div>
+        <div class="divider-light"></div>
+        <div><i class="fas fa-check-circle" style="color: #2a7f6e; font-size: 0.8rem;"></i> <strong>Unmatched advantages:</strong> Zero operational emissions, grid stability 24/7, minimal air pollution.</div>
+        <div style="margin-top: 12px;"><i class="fas fa-exclamation-triangle" style="color: #c26b2e;"></i> <strong>Drawbacks:</strong> High initial cost + high-level radioactive waste disposal unresolved (geological storage needed).</div>
+        <div class="consider-box" style="border-left-color: #2c7da0;">
+          <i class="fas fa-microchip"></i> <strong>Future potential (SMRs):</strong> Small Modular Reactors promise lower capital costs & shorter construction timelines — transforming nuclear's financial feasibility.
+        </div>
+        <div class="consider-box" style="border-left-color: #4a7b9d; background: #f0f6fc;">
+          <i class="fas fa-globe-americas"></i> <strong>Consider this for:</strong> National grids needing stable, 24/7 carbon‑free baseload. Ideal for dense industrial regions.
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLAR PV CARD -->
+    <div class="energy-card">
+      <div class="card-header">
+        <div class="card-icon"><i class="fas fa-sun" style="color: #f4b942;"></i></div>
+        <div class="card-title">Solar PV ☀️</div>
+        <div class="card-sub">Clean energy & cost leader</div>
+        <div class="medal"><i class="fas fa-charging-station"></i> Lowest LCOE · modular champion</div>
+      </div>
+      <div class="card-content">
+        <div class="metric-list">
+          <div class="metric-item" style="border-left-color: #f4b942;">
+            <span class="metric-label">💰 LCOE (2025)</span>
+            <span class="metric-value">as low as <strong>$27/MWh</strong> — world’s most competitive</span>
+          </div>
+          <div class="metric-item" style="border-left-color: #f4b942;">
+            <span class="metric-label">📐 Land intensity</span>
+            <span class="metric-value"><strong>43.5 acres/MW</strong> (significantly more than nuclear/gas)</span>
+          </div>
+          <div class="metric-item" style="border-left-color: #f4b942;">
+            <span class="metric-label">📈 Cost trend</span>
+            <span class="metric-value">10% reduction in 2024 from falling module prices → continues</span>
+          </div>
+          <div class="metric-item" style="border-left-color: #f4b942;">
+            <span class="metric-label">⚙️ Modularity</span>
+            <span class="metric-value">single panel to utility-scale farms, ultra‑fast deployment</span>
+          </div>
+        </div>
+        <div class="divider-light"></div>
+        <div><i class="fas fa-battery-full" style="color: #f4b942;"></i> <strong>Future + storage synergy:</strong> Rapidly falling battery costs make solar dispatchable, addressing intermittency while unlocking 24h potential.</div>
+        <div style="margin-top: 12px;"><i class="fas fa-mountain-sun" style="color:#cb6e2e;"></i> <strong>Key challenge:</strong> Intermittent generation (only when sun shines) & large land footprint.</div>
+        <div class="consider-box" style="border-left-color: #f4b942;">
+          <i class="fas fa-building"></i> <strong>Consider this for:</strong> Decentralized grids, residential/commercial rooftops, off-grid systems, emerging markets — wherever low‑cost clean energy is vital.
+        </div>
+      </div>
+    </div>
+
+    <!-- ONSHORE WIND CARD -->
+    <div class="energy-card">
+      <div class="card-header">
+        <div class="card-icon"><i class="fas fa-wind" style="color: #5f9c8b;"></i></div>
+        <div class="card-title">Onshore Wind 🌬️</div>
+        <div class="card-sub">Bronze medal · perfect solar companion</div>
+        <div class="medal"><i class="fas fa-chart-simple"></i> high EROI · night generation</div>
+      </div>
+      <div class="card-content">
+        <div class="metric-list">
+          <div class="metric-item" style="border-left-color: #5f9c8b;">
+            <span class="metric-label">💵 LCOE range</span>
+            <span class="metric-value"><strong>$37–86/MWh</strong> — among cheapest new generation</span>
+          </div>
+          <div class="metric-item" style="border-left-color: #5f9c8b;">
+            <span class="metric-label">🌍 Land footprint</span>
+            <span class="metric-value"><strong>70.6 acres/MW</strong> (largest in comparison)</span>
+          </div>
+          <div class="metric-item" style="border-left-color: #5f9c8b;">
+            <span class="metric-label">⚙️ Efficiency ceiling</span>
+            <span class="metric-value">theoretical max <strong>59%</strong> · mechanically simpler</span>
+          </div>
+          <div class="metric-item" style="border-left-color: #5f9c8b;">
+            <span class="metric-label">📈 Energy return (EROI)</span>
+            <span class="metric-value">very high — generates massive energy relative to build energy</span>
+          </div>
+        </div>
+        <div class="divider-light"></div>
+        <div><i class="fas fa-charging-station" style="color:#5f9c8b;"></i> <strong>Scalability:</strong> Single turbine to offshore arrays. Generates at night when solar is offline — ideal grid balancing.</div>
+        <div style="margin-top: 12px;"><i class="fas fa-eye-slash"></i> <strong>Drawbacks:</strong> Visual impact, noise concerns, public opposition & weather‑dependent output.</div>
+        <div class="consider-box" style="border-left-color: #5f9c8b;">
+          <i class="fas fa-map-marked-alt"></i> <strong>Consider this for:</strong> Regional grids in windy plains/coastal corridors, complementing solar, boosting nighttime renewable share.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAND COMPARISON MINI-BAR (visual insight) -->
+  <div style="margin: 0.5rem 0 1.5rem; background: #fafeff; border-radius: 1.5rem; padding: 1rem 1.5rem; border: 1px solid #e0ecf3;">
+    <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
+      <i class="fas fa-draw-polygon"></i> <strong class="accent-text">Land footprint comparison</strong> <span style="font-size: 0.75rem;">(acres per MW, lower is better)</span>
+    </div>
+    <div class="bar-group">
+      <span class="bar-label">Nuclear</span>
+      <div class="bar-bg"><div class="bar-fill" style="width: 17.7%; background: #2c7da0;"></div></div>
+      <span>12.5 ac/MW</span>
+    </div>
+    <div class="bar-group">
+      <span class="bar-label">Solar PV</span>
+      <div class="bar-bg"><div class="bar-fill" style="width: 61.6%; background: #f4b942;"></div></div>
+      <span>43.5 ac/MW</span>
+    </div>
+    <div class="bar-group">
+      <span class="bar-label">Onshore Wind</span>
+      <div class="bar-bg"><div class="bar-fill" style="width: 100%; background: #5f9c8b;"></div></div>
+      <span>70.6 ac/MW</span>
+    </div>
+    <div class="footnote-icon" style="margin-top: 8px;"><i class="fas fa-chart-simple"></i> Nuclear minimal land use, wind requires largest area — yet each enables clean energy transition.</div>
+  </div>
+
+  <!-- HYBRID VISION + WHAT IF SCENARIOS -->
+  <div class="hybrid-section">
+    <div class="hybrid-title">
+      <i class="fas fa-link" style="font-size: 2rem;"></i> The Ultimate Vision: Hybrid Energy System
+    </div>
+    <p style="font-size: 1.05rem; margin-bottom: 0.8rem;"><strong>No single source is perfect.</strong> The optimal grid fuses the unique strengths of nuclear, solar, and onshore wind into a resilient, low‑carbon ecosystem.</p>
+    <div class="pill-list">
+      <span class="pill"><i class="fas fa-industry"></i> Nuclear: 24/7 backbone</span>
+      <span class="pill"><i class="fas fa-sun"></i> Solar: cheapest daytime energy</span>
+      <span class="pill"><i class="fas fa-wind"></i> Wind: night generation + complement</span>
+    </div>
+    <div style="background: #ffffffcc; border-radius: 1.2rem; padding: 1rem; margin: 1rem 0;">
+      <i class="fas fa-brain"></i> <strong>How they synergize:</strong> Nuclear ensures grid stability and baseload. Solar floods the grid with ultra-low cost power during daylight. Wind activates at night and during storms, balancing renewables and reducing storage needs.
+    </div>
+
+    <div style="margin: 1.8rem 0 0.8rem;">
+      <h3 style="font-weight: 600; font-size: 1.35rem;"><i class="fas fa-question-circle"></i> “What if” resilience scenarios</h3>
+    </div>
+    <div class="whatif-grid">
+      <div class="whatif-card"><i class="fas fa-tint"></i> <strong>Lengthy drought</strong><br>Hydropower would fail, but <span class="accent-text">wind & solar</span> keep generating → grid survives.</div>
+      <div class="whatif-card"><i class="fas fa-gas-pump"></i> <strong>Gas price surge</strong><br>Renewables + nuclear costs stay stable → economic shield and energy independence.</div>
+      <div class="whatif-card"><i class="fas fa-charging-station"></i> <strong>⚡ Demand skyrockets</strong><br>Solar + wind deploy fast (modular), nuclear supplies high-density long‑term foundation.</div>
+    </div>
+
+    <div style="margin-top: 1.6rem; background: #e8f0f7; border-radius: 1rem; padding: 1rem 1.2rem;">
+      <i class="fas fa-quote-left" style="margin-right: 8px; opacity: 0.7;"></i> The energy transition is not about picking a single technology — it's about creating a smart, diverse mix where nuclear, solar, and wind work together to provide a clean and prosperous future.
+    </div>
+    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; align-items: center;">
+      <div><i class="fas fa-check-circle" style="color: #2e7d64;"></i> Zero‑carbon backbone</div>
+      <div><i class="fas fa-check-circle" style="color: #2e7d64;"></i> Cost stability + energy security</div>
+      <div><i class="fas fa-check-circle" style="color: #2e7d64;"></i> Climate resilience against disruptions</div>
+    </div>
+  </div>
+
+  <!-- ADDITIONAL INSIGHTS: NUCLEAR + FUTURE PROSPECTS & COST NOTES -->
+  <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 1.5rem 0 0.5rem;">
+    <div style="flex: 1; min-width: 210px; background: #ffffffd9; border-radius: 1.2rem; padding: 1.2rem; border: 1px solid #e2eef7;">
+      <i class="fas fa-microchip" style="font-size: 1.3rem; color: #2c6e9e;"></i>
+      <div style="font-weight: 700; margin: 8px 0 4px;">SMR revolution</div>
+      <div style="font-size: 0.85rem;">Small Modular Reactors cut upfront capital & construction time, making future nuclear more financially viable.</div>
+    </div>
+    <div style="flex: 1; min-width: 210px; background: #ffffffd9; border-radius: 1.2rem; padding: 1.2rem; border: 1px solid #e2eef7;">
+      <i class="fas fa-battery-quarter" style="font-size: 1.3rem; color: #f4b942;"></i>
+      <div style="font-weight: 700; margin: 8px 0 4px;">Solar + storage synergy</div>
+      <div style="font-size: 0.85rem;">Falling battery costs turn solar into a dispatchable resource, solving intermittency and enabling evening peak shifting.</div>
+    </div>
+    <div style="flex: 1; min-width: 210px; background: #ffffffd9; border-radius: 1.2rem; padding: 1.2rem; border: 1px solid #e2eef7;">
+      <i class="fas fa-chart-line" style="font-size: 1.3rem; color: #5f9c8b;"></i>
+      <div style="font-weight: 700; margin: 8px 0 4px;">Wind + night economy</div>
+      <div style="font-size: 0.85rem;">Onshore wind’s high energy return & complementary generation profile reduce curtailment and overall grid storage needs.</div>
+    </div>
+  </div>
+
+  <!-- CLOSING NOTE BASED ON ORIGINAL TEXT -->
+  <div style="margin-top: 2rem; background: #eef3f8; border-radius: 1.5rem; padding: 1.2rem 1.8rem; text-align: center;">
+    <i class="fas fa-leaf" style="color:#1f6e4a;"></i> <strong>Final synthesis:</strong> Nuclear delivers the unshakeable baseload. Solar offers the world’s most affordable electricity. Wind balances the grid after sunset. Together they form the trinity of a modern, clean energy future.
+  </div>
+
+  <footer>
+    <i class="fas fa-chart-pie"></i> Multi‑criteria analysis based on 2025 capacity factors, LCOE projections, safety data (deaths per TWh), land use metrics & DOE/IRENA trends. Hybrid vision integrates resilience "what-if" scenarios.<br>
+    <span style="opacity: 0.7;">⚡ Nuclear core baseload · Solar cost leader · Wind high EROI complement</span>
+  </footer>
+</div>
+</body>
+</html>
+
